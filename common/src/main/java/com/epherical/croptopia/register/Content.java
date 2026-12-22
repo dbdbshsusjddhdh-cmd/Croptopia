@@ -33,11 +33,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumables;
-import net.minecraft.world.item.component.UseRemainder;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -762,7 +760,6 @@ public class Content {
                                 .build(), Consumables.defaultFood()
                                 .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 100), 0.1F))
                                 .build())
-                        .delayedComponent(DataComponents.USE_REMAINDER, context -> new UseRemainder(new ItemStackTemplate(TRANSCENDENTAL_BREAKFAST)))  // doe sthis work? no probably not...
                         .stacksTo(1)
                         .fireResistant()
                         .rarity(Rarity.EPIC)
