@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+    branches: [v4]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        env:
+          local_maven_url: /tmp/maven
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :fabric:remapJar --stacktrace 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: croptopia-1.21.11
+          path: fabric/build/libs/*.jar
+      - name: Publish build log
+        if: always()
+        run: |
+          mkdir /tmp/log && cp build.log /tmp/log/ && cd /tmp/log
+          git init -q && git checkout -q -b ci-log
+          git add build.log
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "log for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-log
