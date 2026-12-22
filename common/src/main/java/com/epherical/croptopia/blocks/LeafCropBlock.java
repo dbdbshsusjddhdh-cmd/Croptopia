@@ -154,7 +154,7 @@ public class LeafCropBlock extends CroptopiaCropBlock {
 
 
     @Override
-    protected int getLightDampening(BlockState state) {
+    protected int getLightBlock(BlockState state) {
         return 1;
     }
 

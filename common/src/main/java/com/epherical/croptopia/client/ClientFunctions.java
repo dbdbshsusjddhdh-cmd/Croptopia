@@ -1,9 +1,10 @@
 package com.epherical.croptopia.client;
 
 import com.epherical.croptopia.register.helpers.TreeCrop;
-import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.Consumer;
@@ -13,16 +14,11 @@ import static com.epherical.croptopia.CroptopiaCommon.leafBlocks;
 
 public class ClientFunctions {
 
-    public BlockTintSource registerLeafColors() {
-        return BlockTintSources.foliage();
+    public BlockColor registerLeafColors() {
+        return (state, level, pos, tintIndex) -> level != null && pos != null
+                ? BiomeColors.getAverageFoliageColor(level, pos)
+                : FoliageColor.FOLIAGE_DEFAULT;
     }
-
-    /*public ItemColor registerItemColors() {
-        return (stack, tintIndex) -> {
-            BlockState blockstate = ((BlockItem)stack.getItem()).getBlock().defaultBlockState();
-            return Minecraft.getInstance().getBlockColors().getColor(blockstate, null, null, tintIndex);
-        };
-    }*/
 
     public Block[] leaves() {
         return leafBlocks.toArray(Block[]::new);

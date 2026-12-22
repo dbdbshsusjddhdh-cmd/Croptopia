@@ -1,7 +1,6 @@
 package com.epherical.croptopia.mixin;
 
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -12,5 +11,5 @@ public interface CraftingRemainingItemBypassMixin {
 
     @Accessor("craftingRemainingItem")
     @Mutable @Final
-    void croptopia$setCraftingRemainingItem(ItemStackTemplate craftingRemainingItem);
+    void croptopia$setCraftingRemainingItem(Item craftingRemainingItem);
 }

@@ -1,10 +1,12 @@
 package com.epherical.croptopia.items;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.Level;
 
 import java.util.Random;
 import java.util.function.Consumer;
@@ -22,14 +24,13 @@ public class ReferenceInfiniteItem extends Item {
         this.index = random.nextInt(component.length);
     }
 
-
-    /*@Override
+    // The item is never used up: hand back a copy of the stack after eating
+    @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
-        FoodProperties foodproperties = stack.get(DataComponents.FOOD);
-        ItemStack itemStack = stack.transmuteCopy(stack.getItem());
-        livingEntity.eat(level, itemStack, foodproperties);
-        return stack;
-    }*/
+        ItemStack copy = stack.copy();
+        super.finishUsingItem(stack, level, livingEntity);
+        return copy;
+    }
 
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
