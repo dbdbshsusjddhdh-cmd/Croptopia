@@ -1,3 +1,6 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
 plugins {
     id 'multiloader-common'
     id 'net.fabricmc.fabric-loom-remap'
@@ -17,6 +20,29 @@ sourceSets {
         // item models, recipes, loot tables and tags live here
         resources.srcDir '../common/src/generated/resources'
         resources.exclude '.cache/**'
+    }
+}
+
+// The generated worldgen files use the 26.1 format: rewrite them for 1.21.11
+tasks.named('processResources') {
+    inputs.property('worldgenFormat', '1.21.11')
+    doLast {
+        int converted = 0
+        new File(destinationDir, 'data/croptopia/worldgen/configured_feature').listFiles().each { file ->
+            def json = new JsonSlurper().parse(file)
+            def config = json.config
+            if (config.containsKey('below_trunk_provider')) {
+                config.remove('below_trunk_provider')
+                config.dirt_provider = [type: 'minecraft:simple_state_provider', state: [Name: 'minecraft:dirt']]
+                config.force_dirt = false
+                converted++
+            } else if (json.type == 'minecraft:disk') {
+                config.state_provider = [fallback: config.state_provider, rules: []]
+                converted++
+            }
+            file.text = JsonOutput.toJson(json)
+        }
+        println "Converted worldgen files: ${converted}"
     }
 }
 
